@@ -4,7 +4,7 @@
 //
 //  おうちの方への画面（仕様書の「画面と遷移」「収益・課金」・引き継ぎブックの 10 ページ）。保護者の確認を通ったあとにだけ開く。
 //  パスの内容と価格・「購入する」・「購入を復元」・方針の説明（広告なし・個人情報を集めない・データは端末の中だけ・通信しない）・
-//  プライバシーポリシーとお問い合わせのリンク（ブラウザで開く）と、下に「ホームにもどる」。
+//  プライバシーポリシーとお問い合わせのリンク（ブラウザで開く）・このアプリの著作権表示と、下に「ホームにもどる」。
 //  引き継ぎブックに見本が無いので、面の色の箱・通常と主なボタン・文字のトークンだけで組む。保護者向けなので文は漢字を使う。
 //  何を出すか・結果の文は `ParentsModel` が決め、この画面はそれを並べるだけ。
 //
@@ -62,7 +62,7 @@ struct ParentsView: View {
         }
     }
 
-    /// 見出し・パス・方針・リンク（上から順に並べる）
+    /// 見出し・パス・方針・リンク・著作権表示（上から順に並べる）
     private var content: some View {
         VStack(spacing: Metrics.parentsSectionSpacing * layoutScale) {
             Text("おうちの方へ")
@@ -72,6 +72,7 @@ struct ParentsView: View {
             passSection
             policySection
             linksSection
+            copyrightNotice
         }
         .padding(.horizontal, Metrics.screenHorizontalPadding * layoutScale)
         .padding(.vertical, Metrics.cardSpacing * layoutScale)
@@ -210,6 +211,22 @@ struct ParentsView: View {
                 .appFont(Typography.note)
                 .foregroundStyle(Palette.muted)
         }
+    }
+
+    /// このアプリの著作権表示と、その説明（スクロールのいちばん下。箱に入れず、小さな注記の文字で控えめに出す）
+    private var copyrightNotice: some View {
+        VStack(spacing: Metrics.parentsBulletSpacing * layoutScale) {
+            Text(verbatim: AppCopyright.noticeWithRightsReserved)
+                .appFont(Typography.noteStrong)
+                .accessibilityIdentifier("parents.copyright")
+            Text("キャラクターや絵などのこのアプリの内容を、許可なく複製・再配布することはできません。")
+                .appFont(Typography.note)
+                .accessibilityIdentifier("parents.copyrightDescription")
+        }
+        .foregroundStyle(Palette.muted)
+        .multilineTextAlignment(.center)
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity)
     }
 
     private func linkButton(_ title: LocalizedStringKey, url: URL, identifier: String) -> some View {
